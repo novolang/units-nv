@@ -1,6 +1,6 @@
 [package]
 name        = "units-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "Dimensional analysis in two halves: a named set of `@value` quantity types the TYPE CHECKER enforces — a UnLength is not a UnTime and a call that confuses them does not compile — and a dynamic quantity with a seven-exponent dimension vector for everything the static set does not cover.  Parsing and formatting of `3.5 km/h`, conversion tables per dimension, and a temperature offset that applies to absolutes and not to differences."
 license     = "Apache-2.0"
 
@@ -27,7 +27,7 @@ category    = "science"
 tags        = ["units", "dimensional-analysis", "si", "uom", "pint", "quantity", "conversion", "value-types"]
 repository  = "https://github.com/novolang/units-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.23.0"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.

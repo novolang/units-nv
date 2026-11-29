@@ -88,10 +88,6 @@ pub fn printed_format(significant_digits: Int) -> UnFormat
 
 // ── Private helpers ─────────────────────────────────────────────────
 
-// Whether a byte is one of the ten digits.
-fn is_digit(c: Int) -> Bool
-    c >= '0' and c <= '9'
-
 // Whether the two bytes at `at` are the middle dot, `·`.
 //
 // Spelled as its two UTF-8 bytes and not as a character literal,
@@ -128,11 +124,11 @@ fn number_span(text: Str) -> Int
         if c == '-' or c == '+'
             i = i + 1
     let digits_at = i
-    while i < str.len(text) and is_digit(str.byte_at_or(text, i, 0))
+    while i < str.len(text) and ascii.is_digit(str.byte_at_or(text, i, 0))
         i = i + 1
     if i < str.len(text) and str.byte_at_or(text, i, 0) == '.'
         i = i + 1
-        while i < str.len(text) and is_digit(str.byte_at_or(text, i, 0))
+        while i < str.len(text) and ascii.is_digit(str.byte_at_or(text, i, 0))
             i = i + 1
     if i == digits_at
         return 0
@@ -152,7 +148,7 @@ fn exponent_end(text: Str, at: Int) -> Int
         if c == '-' or c == '+'
             i = i + 1
     let digits_at = i
-    while i < str.len(text) and is_digit(str.byte_at_or(text, i, 0))
+    while i < str.len(text) and ascii.is_digit(str.byte_at_or(text, i, 0))
         i = i + 1
     if i == digits_at
         return at
@@ -299,7 +295,7 @@ fn parse_factor(body: Str, at: Int, whole: Str) -> Result<(UnUnit, Int, Int), Un
                 i = i + 1
         let digits_at = i
         var n = 0
-        while i < str.len(body) and is_digit(str.byte_at_or(body, i, 0))
+        while i < str.len(body) and ascii.is_digit(str.byte_at_or(body, i, 0))
             n = n * 10 + (str.byte_at_or(body, i, 0) - '0')
             i = i + 1
         if i == digits_at
